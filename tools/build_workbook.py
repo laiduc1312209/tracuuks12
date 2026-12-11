@@ -23,8 +23,8 @@ CONFIG = [
     ("toan", "Toán", (6, 1, 2, 8, 9), 6),
     ("ly",   "Lý",   (6, 1, 2, 8, 9), 6),
     ("hoa",  "Hóa",  (6, 1, 2, 8, 9), 6),
+    ("sinh", "Sinh", (6, 1, 2, 8, 9), 6),
     ("anh",  "Anh",  (6, 1, 2, 8, 9), 6),
-    ("van",  "Văn",  (1, 2, 3, 5, 4), 4),
 ]
 
 THIN = Side(style="thin", color="BFBFBF")
@@ -49,6 +49,11 @@ def num(v):
 def norm(s):
     s = unicodedata.normalize("NFD", s)
     return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
+
+def clsv(v):
+    """Mã lớp in hoa: 'Tdo' và 'TDO' là cùng một lớp ở các file khác nhau."""
+    return str(v).strip().upper() if v is not None else ""
 
 
 def find_file(key):
@@ -79,7 +84,7 @@ for key, mon, (c_sbd, c_name, c_dob, c_diem, c_cls), hrow in CONFIG:
         rec[sbd] = {
             "name": (str(r[c_name]).strip() if r[c_name] is not None else ""),
             "dob":  (str(r[c_dob]).strip() if r[c_dob] is not None else ""),
-            "cls":  (str(r[c_cls]).strip() if r[c_cls] is not None else ""),
+            "cls":  clsv(r[c_cls]),
             "score": num(r[c_diem]),
         }
         if sbd not in meta:

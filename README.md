@@ -2,7 +2,7 @@
 
 Trang tra cứu điểm cho phụ huynh và học sinh: **một file HTML tự chứa** (dữ liệu và font nhúng sẵn nên mở offline vẫn chạy), tra theo số báo danh hoặc họ tên, lọc theo lớp, sắp xếp theo điểm, có thống kê theo môn và theo lớp.
 
-**508 học sinh · 12 lớp · 5 môn** (Toán, Lý, Hóa, Anh, Văn)
+**510 học sinh · 12 lớp + 2 thí sinh tự do · 5 môn** (Toán, Lý, Hóa, Sinh, Anh)
 
 Trang đang chạy: <https://tracuuks12.vercel.app/>
 
@@ -36,4 +36,4 @@ Copy-Item TRA-CUU-KQ-KS-LOP12.html deploy-vercel\index.html -Force
 
 ## Dữ liệu
 
-Điểm nằm trong `web-src\data.json` và trong các bản HTML đã dựng. Hai nhãn vắng khác nhau: `Không thi` (không dự **một** môn) và `Vắng thi` (vắng **cả năm** môn — 12 em, không có ĐTB, không xếp thứ). ĐTB tính trên đúng những môn em đó dự thi; vắng không bị tính là 0.
+Điểm nằm trong `web-src\data.json` và trong các bản HTML đã dựng. Hai nhãn vắng khác nhau: `Không thi` (không dự **một** môn) và `Vắng thi` (vắng **cả năm** môn — 10 em, không có ĐTB, không xếp thứ). ĐTB tính trên đúng những môn em đó dự thi; vắng không bị tính là 0.

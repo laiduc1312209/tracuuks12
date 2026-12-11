@@ -236,7 +236,7 @@ Bo góc bằng 0 ở mọi nơi — `*, *::before, *::after { border-radius: 0 }
 - **Motion:** khi đổi sang học sinh khác, phần thân phiếu hiện dần rồi lớp thước kẻ được **vẽ từ trái sang phải** (clip-path 460ms, ease-out); mô-típ này chỉ chạy khi đổi người, không chạy lại mỗi lần gõ phím hay đổi bộ lọc, và tắt hoàn toàn khi `prefers-reduced-motion`.
 
 ### Ledger Table (signature)
-- 508 dòng, cột hẹp, chữ số tabular, mỗi dòng một nét kẻ 1px do engine vẽ; ô vắng là `KHÔNG THI` (một môn) hay `VẮNG THI` (cả năm môn) viết hoa `muc-toner-3`, ô dưới 5,0 là số son đỏ; dòng đang rê chuột đổi nền sang `giay-xuong-2`; dòng đã mở phiếu giữ nền dạ quang. Trên màn hình hẹp, mỗi học sinh gấp thành một khối: SBD và tên chiếm trọn dòng, mỗi điểm tự gắn nhãn môn bằng `::before`.
+- 510 dòng, cột hẹp, chữ số tabular, mỗi dòng một nét kẻ 1px do engine vẽ; ô vắng là `KHÔNG THI` (một môn) hay `VẮNG THI` (cả năm môn) viết hoa `muc-toner-3`, ô dưới 5,0 là số son đỏ; dòng đang rê chuột đổi nền sang `giay-xuong-2`; dòng đã mở phiếu giữ nền dạ quang. Trên màn hình hẹp, mỗi học sinh gấp thành một khối: SBD và tên chiếm trọn dòng, mỗi điểm tự gắn nhãn môn bằng `::before`.
 
 ### Apparatus Margin (signature)
 - Lề phải 264px: số đếm phạm vi đang xem (chữ số lớn), danh sách định nghĩa của học sinh đang mở, và chú giải năm dòng (điểm dưới 5 · ô gạch chéo mang nhãn `không thi` hoặc `vắng thi` · dòng tìm thấy được ngoặc · dòng đã mở phiếu). Chú giải là hợp đồng của hệ: thêm một dấu mới thì phải thêm một dòng chú giải.

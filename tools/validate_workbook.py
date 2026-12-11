@@ -2,9 +2,16 @@
 
 Dung: python tools/validate_workbook.py [dot]   (mac dinh dot = 1)
 """
-import openpyxl, os, sys
+import openpyxl, os, sys, unicodedata
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # thu muc KS
 from collections import Counter
+
+
+def norm(s):
+    """Bo dau + chu thuong de khop tu khoa trong ten file (HÓA -> hoa)."""
+    s = unicodedata.normalize("NFD", s)
+    return "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
+
 
 # dot khao sat: mac dinh dotks/1, doi bang tham so dong lenh
 DOT = sys.argv[1] if len(sys.argv) > 1 else "1"
@@ -15,12 +22,14 @@ files = sorted([n for n in os.listdir(D)
 print("nguon:", D)
 SUBJ = {}
 for n in files:
-    low = n.lower()
+    low = norm(n)
     if "toan" in low: SUBJ[n] = ("Toán", 6, 6, 1, 8, 9)
     elif "ly" in low: SUBJ[n] = ("Lý", 6, 6, 1, 8, 9)
     elif "hoa" in low: SUBJ[n] = ("Hóa", 6, 6, 1, 8, 9)
+    elif "sinh" in low: SUBJ[n] = ("Sinh", 6, 6, 1, 8, 9)
     elif "anh" in low: SUBJ[n] = ("Anh", 6, 6, 1, 8, 9)
-    else: SUBJ[n] = ("Văn", 4, 1, 2, 5, 4)
+    elif "van" in low: SUBJ[n] = ("Văn", 4, 1, 2, 5, 4)
+    else: sys.exit("khong nhan dien duoc file diem goc: " + n)
 
 def is_sbd(v):
     s = str(v).strip()
@@ -53,7 +62,7 @@ for k in allk:
             r = recs[k]
             _, hrow, c_sbd, c_name, c_diem, c_lop = SUBJ[n]
             names.add(str(r[c_name]).strip())
-            classes.add(str(r[c_lop]).strip())
+            classes.add(str(r[c_lop]).strip().upper())
     if len(names) > 1:
         print("  NAME MISMATCH", k, names); mismatch += 1
     if len(classes) > 1:
@@ -82,7 +91,7 @@ cls = Counter()
 for k in allk:
     for n, (subj, recs) in store.items():
         if k in recs:
-            cls[str(recs[k][SUBJ[n][5]]).strip()] += 1
+            cls[str(recs[k][SUBJ[n][5]]).strip().upper()] += 1
             break
 print("\nclasses:", dict(sorted(cls.items())))
 
@@ -93,6 +102,6 @@ cot_lop = SUBJ[base_n][5]
 c2 = Counter()
 for k, r in recs_base.items():
     if len(r) > cot_lop:
-        c2[str(r[cot_lop]).strip()] += 1
+        c2[str(r[cot_lop]).strip().upper()] += 1
 print("\nstudents per subject by class (%s):" % mon_base)
 print(dict(sorted(c2.items())))

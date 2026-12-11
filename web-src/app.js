@@ -387,7 +387,7 @@ function veHits(list) {
       return;
     }
     host.innerHTML = '<div class="empty"><h3>Nhập số báo danh hoặc họ tên để xem kết quả</h3>' +
-      '<p>Số báo danh của kỳ này chạy từ <span class="num">12000001</span> đến <span class="num">12000508</span>. ' +
+      '<p>Số báo danh của kỳ này chạy từ <span class="num">12000001</span> đến <span class="num">12000510</span>. ' +
       'Gõ không cần dấu cũng được, ví dụ <em>nguyen bao anh</em>.</p><ul>' +
       GOI_Y.map(function (s) {
         return '<li><button type="button" class="chip" data-goiy="' + s + '">Thử ' + s + '</button></li>';
@@ -398,7 +398,7 @@ function veHits(list) {
   if (!list.length) {
     host.innerHTML = '<div class="empty"><h3>Không tìm thấy học sinh nào khớp</h3>' +
       '<p>Thử số báo danh đầy đủ 9 số, hoặc chỉ một phần họ tên. Số báo danh của kỳ này chạy từ ' +
-      '<span class="num">12000001</span> đến <span class="num">12000508</span>.</p><ul>' +
+      '<span class="num">12000001</span> đến <span class="num">12000510</span>.</p><ul>' +
       GOI_Y.map(function (s) {
         return '<li><button type="button" class="chip" data-goiy="' + s + '">Thử ' + s + '</button></li>';
       }).join('') + '</ul></div>';
@@ -607,7 +607,7 @@ function veLe(list) {
       big.textContent = String(list.length);
       note.textContent = state.q ? 'học sinh khớp từ khoá' : 'học sinh trong danh sách';
       html += '<dt>Cách tra</dt><dd>Nhập số báo danh hoặc họ tên ở ô phía trên</dd>' +
-        '<dt>Số báo danh</dt><dd>12000001 – 12000508</dd>';
+        '<dt>Số báo danh</dt><dd>12000001 – 12000510</dd>';
     } else {
       nhan.textContent = 'Học sinh đang xem';
       big.textContent = chon.dtb === null ? '—' : chon.dtb.toFixed(2);
